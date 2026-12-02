@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const criAlunoSchema = z.object({
+export const criarAlunoSchema = z.object({
   body: z.object({
     nome: z.string().trim().min(2, "Nome deve ter pelo menos 2 caracteres"),
 
@@ -36,4 +36,8 @@ export const idAlunoSchema = z.object({
       .int("ID Deve ser interio")
       .positive("ID deve ser maior que zero"),
   }),
+});
+
+export const atualizarAlunoSchema = criarAlunoSchema.extend({
+  params: idAlunoSchema.shape.params,
 });

@@ -1,6 +1,6 @@
-import { z } from 'zod ';
+import { z } from 'zod';
 
-export const criarResponsalverSchema = z.object({
+export const criarResponsavelSchema = z.object({
   body: z.object({
     nome: z.string().trim().min(2, 'O Nome deve ter pelo menos 2 caracteres'),
     telefone: z
