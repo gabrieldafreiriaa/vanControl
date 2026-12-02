@@ -2,7 +2,7 @@ import { Router } from 'express';
 
 import { authMiddleware } from '../../middlewares/auth.middleware.js';
 import { validateMiddleware } from '../../middlewares/validate.middleware.js';
-import { alunosController } from '../../controllers/alunos.controller.js';
+import { alunosController } from './alunos.controller.js';
 import {
   atualizarAlunoSchema,
   criarAlunoSchema,
