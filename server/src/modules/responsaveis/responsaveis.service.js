@@ -21,6 +21,7 @@ async function listar(organizacaoId) {
       nome: 'asc',
     },
   });
+
   return responsaveis;
 }
 
@@ -39,7 +40,7 @@ async function criar(dados, organizacaoId) {
   return responsavel;
 }
 
-async function buscarPorId(id, organizacao) {
+async function buscarPorId(id, organizacaoId) {
   const responsavel = await prisma.responsavel.findFirst({
     where: {
       id,
@@ -59,15 +60,16 @@ async function buscarPorId(id, organizacao) {
   });
 
   if (!responsavel) {
-    throw new AppError('Responsavel nãpo encontrado', 404);
+    throw new AppError('Responsável não encontrado', 404);
   }
+
   return responsavel;
 }
 
 async function atualizar(id, dados, organizacaoId) {
   await buscarPorId(id, organizacaoId);
 
-  const responsavel = await prisma.upadte({
+  const responsavel = await prisma.responsavel.update({
     where: {
       id,
     },
@@ -79,10 +81,13 @@ async function atualizar(id, dados, organizacaoId) {
       observacoes: dados.observacoes,
     },
   });
+
   return responsavel;
 }
 
 async function inativar(id, organizacaoId) {
+  await buscarPorId(id, organizacaoId);
+
   const responsavel = await prisma.responsavel.update({
     where: {
       id,
@@ -91,6 +96,7 @@ async function inativar(id, organizacaoId) {
       status: 'INATIVO',
     },
   });
+
   return responsavel;
 }
 
